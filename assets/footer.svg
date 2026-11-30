@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="64" viewBox="0 0 960 64" role="img" aria-labelledby="title"><title id="title">Lucas Gabriel — Software Development — @lucaszz7</title><path d="M0 1H960" stroke="#2c3b34"/><path d="M0 1H72" stroke="#7ee2b8" stroke-width="2"/><g font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#99b2a4"><text x="0" y="39">Lucas Gabriel</text><text x="960" y="39" text-anchor="end">Software Development / @lucaszz7</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="64" viewBox="0 0 960 64" role="img" aria-labelledby="title desc">
+<title id="title">Lucas Gabriel — Software Development — @lucaszz7</title>
+<desc id="desc">Thanks for visiting. Let us build something together.</desc>
+<defs>
+<filter id="glow" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="scan" x2="0" y2="1"><stop stop-color="#00ff66" stop-opacity="0"/><stop offset=".5" stop-color="#00ff66" stop-opacity=".07"/><stop offset="1" stop-color="#00ff66" stop-opacity="0"/></linearGradient>
+<pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#00ff66" opacity=".035"/></pattern>
+</defs>
+<g font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono','Liberation Mono',Menlo,monospace">
+<rect x=".5" y=".5" width="959" height="63" rx="10" fill="#030703" stroke="#0f3d1c"/><text x="24" y="38" font-size="14" fill="#00ff66">lucas@github:~$ <tspan fill="#c8ffd4">echo &quot;Thanks for visiting — let's build something together.&quot;</tspan></text><rect x="668.4" y="26" width="8" height="15" fill="#00ff66"><animate attributeName="opacity" values="1;0" calcMode="discrete" dur="1.1s" begin="0.00s" repeatCount="indefinite"/></rect>
+</g>
+</svg>

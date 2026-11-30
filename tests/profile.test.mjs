@@ -3,16 +3,18 @@ import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const readme = readFileSync(new URL('README.md', root), 'utf8');
+const read = path => readFileSync(new URL(path, root), 'utf8');
+const readme = read('README.md');
 
-test('both hero variants use the LC identity and preserve the personal name', () => {
+test('both hero variants carry the name, role, course and welcome line', () => {
   for (const asset of ['assets/hero.svg', 'assets/hero-mobile.svg']) {
-    const svg = readFileSync(new URL(asset, root), 'utf8');
-    assert.match(svg, />LC \/ /);
-    assert.doesNotMatch(svg, /\bLG\b/);
+    const svg = read(asset);
+    assert.match(svg, />LUCAS GABRIEL \/ SOFTWARE DEVELOPMENT</);
     assert.match(svg, /Lucas Gabriel/);
+    assert.match(svg, /Computer Programming Student · 12th year/);
+    assert.match(svg, /Welcome to my GitHub!/);
+    assert.doesNotMatch(svg, />LC \//);
   }
-  assert.match(readFileSync(new URL('assets/hero.svg', root), 'utf8'), /LC monogram/);
 });
 
 test('profile navigation resolves to the intended sections', () => {
@@ -30,7 +32,7 @@ test('all profile image references exist and SVGs contain no executable markup',
     assert.ok(existsSync(file), `Missing image: ${asset}`);
     const svg = readFileSync(file, 'utf8');
     assert.match(svg, /<svg\b/);
-    assert.doesNotMatch(svg, /<script\b|<foreignObject\b|NaN|Infinity|undefined/i);
+    assert.doesNotMatch(svg, /<script\b|<foreignObject\b|NaN|Infinity|undefined|on\w+=/i);
   }
 });
 
@@ -41,13 +43,19 @@ test('projects lead skills and secondary analytics remain expandable', () => {
   for (const asset of ['stats.svg', 'streak.svg', 'languages.svg', 'snake.svg']) {
     assert.ok(details.includes(asset), `${asset} must remain secondary`);
   }
-  assert.ok(!readme.includes('assets/typing.svg'));
+});
+
+test('only the Validation Kit and SkillPath are showcased, both as private', () => {
+  assert.match(readme, /MyTeam × ERP Validation Kit/);
+  assert.match(readme, /SkillPath/);
+  assert.match(readme, /Both repositories are private/);
+  assert.doesNotMatch(readme, /LCE|Lead Search|github\.com\/lucaszz7\/(Kit-de-Validacao|Projeto-Apps)/i);
 });
 
 test('identity, education and approved contacts are explicit', () => {
   assert.match(readme, /Lucas Gabriel/);
-  assert.match(readme, /12th year of a vocational Computer Programming course/);
+  assert.match(readme, /12th year of the vocational Computer Programming course/);
   assert.match(readme, /lucas\.gb318@gmail\.com/);
   assert.match(readme, /vulgoelice/);
-  assert.doesNotMatch(readme, /linkedin\.com|tel:|\[SEU|Full Stack Expert|years of professional experience/i);
+  assert.doesNotMatch(readme, /linkedin\.com|tel:|\[SEU|Full Stack Expert|years of professional experience|933/i);
 });

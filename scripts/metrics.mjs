@@ -62,10 +62,10 @@ export function languageShares(languages) {
 }
 
 function svg(title,width,height,body) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title"><title id="title">${e(title)}</title><style>text{font-family:Segoe UI,Arial,sans-serif}.mono{font-family:Consolas,Menlo,monospace}.label{fill:#9fb4a6;font-size:12px}.value{fill:#eef6f0;font-size:32px;font-weight:600}.small{fill:#9fb4a6;font-size:11px}</style><rect x=".5" y=".5" width="${width-1}" height="${height-1}" rx="14" fill="#101715" stroke="#2c3b34"/>${body}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title"><title id="title">${e(title)}</title><style>text{font-family:Segoe UI,Arial,sans-serif}.mono{font-family:Consolas,Menlo,monospace}.label{fill:#6fbf85;font-size:12px}.value{fill:#c8ffd4;font-size:32px;font-weight:600}.small{fill:#6fbf85;font-size:11px}</style><rect x=".5" y=".5" width="${width-1}" height="${height-1}" rx="14" fill="#030703" stroke="#0f3d1c"/>${body}</svg>\n`;
 }
 const text=(x,y,value,cls='label',extra='')=>`<text x="${x}" y="${y}" class="${cls}" ${extra}>${e(value)}</text>`;
-const heading=(title,sub)=>text(24,31,title,'mono','fill="#7ee2b8" font-size="12" letter-spacing="1.5"')+text(24,53,sub,'small');
+const heading=(title,sub)=>text(24,31,title,'mono','fill="#00ff66" font-size="12" letter-spacing="1.5"')+text(24,53,sub,'small');
 
 export function renderCards(data) {
   const {repos,stars,commits,prs,issues,languages,days,today,from,updatedAt}=data;
@@ -77,24 +77,24 @@ export function renderCards(data) {
     const x=24+(i%3)*140,y=101+Math.floor(i/3)*80;
     body+=text(x,y,number(value),'value')+text(x,y+24,label);
   });
-  body+='<path d="M24 224H416" stroke="#2c3b34"/>';
+  body+='<path d="M24 224H416" stroke="#0f3d1c"/>';
   body+=text(24,248,'Updated '+updatedAt+' UTC','small');
   cards['stats.svg']=svg('Public GitHub statistics for '+USER,440,266,body);
   body=heading('CONTRIBUTION STREAK','Visible calendar / '+days[0].date+' to '+days.at(-1).date);
   body+=text(30,126,s.current,'value','font-size="46"')+text(30,155,'Current · days');
   body+=text(232,126,s.longest,'value','font-size="46"')+text(232,155,'Longest · days');
-  body+='<path d="M204 82V170M24 194H416" stroke="#2c3b34"/>';
+  body+='<path d="M204 82V170M24 194H416" stroke="#0f3d1c"/>';
   body+=text(24,219,'Longest streak is limited to this calendar window.','small');
   body+=text(24,244,'Updated '+updatedAt+' UTC','small');
   cards['streak.svg']=svg('Current and longest contribution streak in the visible window',440,266,body);
   const shares=languageShares(languages);
-  const colors=['#7ee2b8','#8cae9c','#b3c6ba','#608e76','#c4d1c8','#496d5a'];
+  const colors=['#00ff66','#22c55e','#16a34a','#86efac','#15803d','#bbf7d0'];
   body=heading('TOP LANGUAGES','Code bytes / public, owned, non-fork repositories');
   if (!shares.length) body+=text(24,98,'No language data available.');
   shares.forEach((lang,i)=>{
     const y=90+i*53;
     body+=text(24,y,lang.name,'label')+text(410,y,(lang.share*100).toFixed(1)+'%','label','text-anchor="end"');
-    body+=`<rect x="24" y="${y+12}" width="392" height="7" rx="3.5" fill="#24392c"/><rect x="24" y="${y+12}" width="${392*lang.share}" height="7" rx="3.5" fill="${colors[i%colors.length]}"/>`;
+    body+=`<rect x="24" y="${y+12}" width="392" height="7" rx="3.5" fill="#0b1f10"/><rect x="24" y="${y+12}" width="${392*lang.share}" height="7" rx="3.5" fill="${colors[i%colors.length]}"/>`;
   });
   const languageHeight=112+Math.max(1,shares.length)*53;
   body+=text(24,languageHeight-20,'Not a proficiency score · '+updatedAt+' UTC','small');
@@ -105,12 +105,12 @@ export function renderCards(data) {
     body=heading('ACTIVITY / 90 DAYS',recent[0].date+' to '+recent.at(-1).date+' · visible contributions');
     for(let i=0;i<3;i++) {
       const y=top+(bottom-top)*i/2;
-      body+=`<path d="M${left} ${y}H${right}" stroke="#24392c" stroke-dasharray="3 5"/>`;
+      body+=`<path d="M${left} ${y}H${right}" stroke="#0b1f10" stroke-dasharray="3 5"/>`;
       body+=text(left-9,y+4,Math.round(max*(1-i/2)),'small','text-anchor="end"');
     }
     const points=recent.map((day,i)=>[left+i/(recent.length-1)*(right-left),bottom-day.count/max*(bottom-top)]);
     const line=points.map(([x,y],i)=>`${i?'L':'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
-    body+=`<path d="${line} L${right} ${bottom}H${left}Z" fill="#7ee2b8" opacity=".06"/><path d="${line}" fill="none" stroke="#7ee2b8" stroke-width="2"/>`;
+    body+=`<path d="${line} L${right} ${bottom}H${left}Z" fill="#00ff66" opacity=".06"/><path d="${line}" fill="none" stroke="#00ff66" stroke-width="2"/>`;
     body+=text(left,242,recent[0].date,'small')+text(right,242,recent.at(-1).date,'small','text-anchor="end"');
     body+=text(24,275,'Updated '+updatedAt+' UTC','small');
     cards[name]=svg('Daily GitHub contributions, without interpolation or invented activity',width,292,body);
@@ -119,8 +119,8 @@ export function renderCards(data) {
   body=heading('TROPHIES / VERIFIED MILESTONES','Conditions checked against public GitHub data');
   milestones.forEach(([label,earned,description],i)=>{
     const y=88+i*72;
-    body+=`<circle cx="33" cy="${y-3}" r="8" fill="${earned?'#7ee2b8':'#25382d'}"/>`;
-    body+=text(54,y,label,'mono','fill="#d5e9dc" font-size="12"');
+    body+=`<circle cx="33" cy="${y-3}" r="8" fill="${earned?'#00ff66':'#0b1f10'}"/>`;
+    body+=text(54,y,label,'mono','fill="#c8ffd4" font-size="12"');
     body+=text(416,y,earned?'REACHED':'NOT YET','small','text-anchor="end"');
     // Two readable lines for the longest condition, never a fabricated rank.
     const lines=description.length>47 ? ['At least one authored default-branch','commit in the last 365 days'] : [description];

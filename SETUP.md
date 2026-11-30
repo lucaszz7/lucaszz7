@@ -1,16 +1,16 @@
 # Instalação do perfil — Lucas Gabriel
 
-Esta pasta contém o README e todos os SVGs necessários. É independente do LCE. A revisão visual V2 foi aplicada ao clone local `lucaszz7`, com remoto `lucaszz7/lucaszz7`, sem commit ou push. Não foram alterados a visibilidade dos projetos nem repositórios remotos nesta revisão.
+Esta pasta contém o README e todos os SVGs do perfil. Versão 3 (novembro de 2026): tema terminal preto e verde, arte ASCII animada (SMIL) e projetos alinhados com o CV — Kit de Validação MyTeam vs ERP e SkillPath, ambos em repositórios privados.
 
 ## Colocar no GitHub
 
-1. Usar o repositório do perfil `lucaszz7/lucaszz7`, já configurado como remoto neste clone. Para aparecer no perfil, o repositório precisa de ser público. Não reutilizar o repositório privado do LCE. Se instalar este pacote noutra máquina, clonar primeiro o repositório existente.
+1. Usar o repositório do perfil `lucaszz7/lucaszz7`, já configurado como remoto neste clone. Para aparecer no perfil, o repositório precisa de ser público. Se instalar este pacote noutra máquina, clonar primeiro o repositório existente.
 2. Colocar o conteúdo desta pasta na raiz desse repositório, incluindo `assets/`, `scripts/`, `tests/` e `.github/`. Não publicar `.preview/`.
 3. O README da raiz será usado no perfil segundo as [regras de Profile README do GitHub](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme).
 4. Em **Actions → Refresh profile visuals**, verificar a primeira execução. Se necessário, usar **Run workflow**. O workflow permite escrita apenas no repositório do perfil e não precisa de um PAT pessoal.
 5. Confirmar no perfil o banner, contactos, ligações e animação. Os ficheiros de métricas já incluem um snapshot real inicial, portanto não existem imagens apontadas para uma branch ainda inexistente.
 
-O e-mail e o username Discord foram fornecidos para exibição pública. Não há telefone, LinkedIn inventado, localização, idade ou experiência profissional presumida. O LCE tem um card descritivo, sem ligação pública quebrada a código privado nem promessa de demo online.
+O e-mail e o username Discord foram fornecidos para exibição pública. Não há telefone nem LinkedIn inventado. A localização (Aveiro, Portugal), a formação, a FCT na Sysdev e o Quadro de Excelência vêm do CV. Os dois projetos são privados: os cards ligam a um e-mail de pedido de detalhes, não a código.
 
 ## Atualização automática
 
@@ -27,7 +27,7 @@ O agendamento não é uma garantia de hora exata. O GitHub pode atrasar execuç�
 - **PRs / Issues:** itens públicos criados pelo utilizador no mesmo intervalo de 365 dias; a consulta rejeita resultados incompletos.
 - **Calendar activity / streak / graph:** calendário público visível do GitHub. Pode incluir contagens privadas anonimizadas se o utilizador as tiver ativado no perfil. Não consulta nomes, conteúdo ou detalhes dos repositórios privados. A maior sequência limita-se ao intervalo de calendário obtido, não à vida inteira da conta.
 - **Current streak:** se hoje ainda não tiver contribuições, a contagem pode terminar ontem. Uma quebra anterior termina a sequência. Datas são UTC.
-- **Top Languages:** bytes de código devolvidos pelo GitHub, em todos os repositórios públicos próprios não-forks. Sem exclusões artificiais ou pesos. Não representa nível de domínio; as tecnologias do LCE privado não são adicionadas artificialmente ao gráfico.
+- **Top Languages:** bytes de código devolvidos pelo GitHub, em todos os repositórios públicos próprios não-forks. Sem exclusões artificiais ou pesos. Não representa nível de domínio; as tecnologias dos projetos privados não são adicionadas artificialmente ao gráfico.
 - **Trophies:** três condições explícitas e verificáveis — repositório público, estrela e commit público recente. Não são troféus oficiais, certificações, prémios profissionais ou ranks.
 
 Fontes: [repositórios e linguagens](https://docs.github.com/en/rest/repos/repos), [commits](https://docs.github.com/en/rest/commits/commits), [pesquisa de issues/PRs](https://docs.github.com/en/rest/search/search#search-issues-and-pull-requests) e [calendário público](https://github.com/users/lucaszz7/contributions).
@@ -37,9 +37,8 @@ Os endpoints públicos tradicionais de GitHub Readme Stats, Activity Graph e Pro
 ## Editar sem quebrar a composição
 
 - `README.md`: todo o texto público, links e ordem das secções, em inglês.
-- `assets/hero.svg` e `assets/hero-mobile.svg`: banner original nas duas proporções.
-- `assets/typing.svg`: recurso da versão anterior, preservado mas já não exibido no README.
-- `assets/project-*.svg`: cards dos dois projetos.
+- `scripts/build-art.mjs`: gera `hero.svg`, `hero-mobile.svg`, `glance.svg`, `skills.svg`, `project-*.svg` e `footer.svg` (texto, ASCII, cores e animações). Editar o script e correr `node scripts/build-art.mjs`; não editar estes SVGs à mão.
+- `assets/project-*.svg`: cards dos dois projetos (Kit de Validação e SkillPath).
 - `assets/footer.svg`: assinatura visual.
 - `scripts/metrics.mjs`: cores, parsing, métricas e renderização dos cartões.
 - `assets/generated/`: ficheiros produzidos pelo gerador e pela snake. Não editar números à mão.
@@ -47,7 +46,7 @@ Os endpoints públicos tradicionais de GitHub Readme Stats, Activity Graph e Pro
 - `tests/metrics.test.mjs`: testes de cálculo, parsing, escaping e ausência de valores inventados.
 - `tests/profile.test.mjs`: navegação, recursos locais, contactos e hierarquia do perfil.
 
-Paleta: fundo `#101715`, borda `#2c3b34`, texto `#eef6f0`, secundário `#9fb4a6`, destaque `#7ee2b8`. As animações próprias respeitam redução de movimento; o README troca a snake por um gráfico estático quando essa preferência está ativa.
+Paleta: fundo `#030703`, borda `#0f3d1c`, texto `#c8ffd4`, secundário `#6fbf85`, destaque `#00ff66`. As animações SMIL dos banners correm uma vez (exceto cursor, chuva de caracteres e scanline); o README troca a snake por um gráfico estático quando essa preferência está ativa.
 
 Se mudar o username, atualizar README, SVGs, `USER` no script, o teste de repositório do workflow, `github_user_name` e os contactos. Discord é apresentado como username: não foi inventado um ID numérico nem um link de convite.
 
@@ -55,6 +54,7 @@ Se mudar o username, atualizar README, SVGs, `USER` no script, o teste de reposi
 
 ```powershell
 node --test tests/*.test.mjs
+node scripts/build-art.mjs
 node scripts/metrics.mjs
 ```
 
@@ -86,4 +86,4 @@ Antes de editar, execute `git pull --ff-only`. Para trabalho novo, use uma branc
 
 O workflow pode publicar novos snapshots enquanto trabalha. Se as branches divergirem, faça `git fetch origin` e depois `git merge origin/main`, reveja o resultado, execute os testes e faça um push normal. Não use force-push para apagar atualizações automáticas ou trabalho de outras pessoas.
 
-O perfil é apresentado pelo GitHub a partir do README: não requer o servidor local do LCE. Os repositórios têm históricos, finalidades e comandos independentes.
+O perfil é apresentado pelo GitHub a partir do README: não requer nenhum servidor local. Os repositórios têm históricos, finalidades e comandos independentes.
