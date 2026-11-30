@@ -1,6 +1,6 @@
 # Instalação do perfil — Lucas Gabriel
 
-Esta pasta contém o README e todos os SVGs do perfil. Versão 3 (novembro de 2026): tema terminal preto e verde, arte ASCII animada (SMIL) e projetos alinhados com o CV — Kit de Validação MyTeam vs ERP e SkillPath, ambos em repositórios privados.
+Esta pasta contém o README e todos os SVGs do perfil. Versão 3 (novembro de 2026): tema terminal preto e verde, arte ASCII animada (SMIL) e projetos alinhados com o CV: Kit de Validação MyTeam vs ERP e SkillPath (projeto Apps for Good, desenvolvido com Claude Code), ambos em repositórios privados. Texto revisto com as skills copywriting, copy-editing e humanizer: sem travessões nem marcas típicas de IA (o teste `public copy avoids em and en dashes` garante isso).
 
 ## Colocar no GitHub
 

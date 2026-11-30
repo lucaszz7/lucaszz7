@@ -146,7 +146,7 @@ function hero() {
   b += statusDot(44, 309) + `<text x="56" y="313" font-size="11.5" letter-spacing="1.4" fill="${C.g}">OPEN TO INTERNSHIPS &amp; JUNIOR ROLES</text>`;
   b += `<text x="936" y="313" font-size="11.5" letter-spacing="1.4" fill="${C.muted}" text-anchor="end">AVEIRO, PORTUGAL · PT / EN / ES</text>`;
   b += scanline(W, H);
-  return svgDoc(W, H, 'Lucas Gabriel — Software Development',
+  return svgDoc(W, H, 'Lucas Gabriel, Software Development',
     'Terminal-style banner with Lucas Gabriel in ASCII art. Software Development. Computer Programming Student, 12th year. Welcome to my GitHub! Open to internships and junior roles. Aveiro, Portugal.', b);
 }
 
@@ -168,13 +168,13 @@ function heroMobile() {
   b += statusDot(28, 378) + `<text x="40" y="382" font-size="10.5" letter-spacing="1.2" fill="${C.g}">OPEN TO INTERNSHIPS &amp; JUNIOR ROLES</text>`;
   b += `<text x="24" y="404" font-size="10.5" letter-spacing="1.2" fill="${C.muted}">AVEIRO, PORTUGAL · @lucaszz7</text>`;
   b += scanline(W, H);
-  return svgDoc(W, H, 'Lucas Gabriel — Software Development',
+  return svgDoc(W, H, 'Lucas Gabriel, Software Development',
     'Terminal-style banner with Lucas Gabriel in ASCII art. Software Development. Computer Programming Student, 12th year. Welcome to my GitHub! Open to internships and junior roles.', b);
 }
 
 // ---------- at a glance (neofetch) ----------
 function glance() {
-  const W = 960, H = 372;
+  const W = 960, H = 394;
   let b = windowFrame(W, H, 'AT A GLANCE', 'neofetch');
   const p = prompt(40, 68, 'neofetch', 0.2);
   b += p.svg;
@@ -197,7 +197,8 @@ function glance() {
     ['Name', 'Lucas Gabriel Ferreira da Silva'],
     ['Role', 'Software Development (student)'],
     ['Course', 'Computer Programming, Level 4 · 12th year'],
-    ['Experience', 'Software Dev Intern @ Sysdev (Jun–Jul 2026)'],
+    ['Experience', 'Software Dev Intern @ Sysdev (Jun to Jul 2026)'],
+    ['Project', 'SkillPath, my Apps for Good project'],
     ['Stack', 'Python · SQL · TypeScript · Next.js · React'],
     ['Databases', 'SQL Server · PostgreSQL (Supabase) · SQLite'],
     ['Languages', 'Portuguese (native) · English B1 · Spanish B1'],
@@ -257,7 +258,7 @@ function skills() {
     ['databases', ['SQL Server', 'PostgreSQL (Supabase)', 'SQLite']],
     ['tools', ['Git', 'GitHub', 'Docker', 'VS Code', 'PyInstaller', 'Playwright', 'Vitest', 'Vercel', 'Netlify']],
     ['systems', ['Windows services', 'ODBC', 'Sage 50', 'MyTeam', 'BackOffice MSS']],
-    ['ai', ['AI-assisted dev', 'Prompt engineering', 'LLM APIs', 'JSON Schema', 'MCP']],
+    ['ai', ['Claude Code', 'AI-assisted dev', 'Prompt engineering', 'LLM APIs', 'JSON Schema', 'MCP']],
   ];
   const H = 110 + tree.length * 24 + 40;
   let b = windowFrame(W, H, '~/skills', 'tree');
@@ -282,10 +283,10 @@ function skills() {
 function footer() {
   const W = 960, H = 64;
   let b = `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="10" fill="${C.bg}" stroke="${C.border}"/>`;
-  const cmd = `echo "Thanks for visiting — let's build something together."`;
+  const cmd = `echo "Thanks for stopping by. Reach me at lucas.gb318@gmail.com"`;
   b += `<text x="24" y="38" font-size="14" fill="${C.g}">lucas@github:~$ <tspan fill="${C.text}">${esc(cmd)}</tspan></text>`;
   b += `<rect x="${24 + (16 + [...cmd].length) * 14 * CW + 6}" y="26" width="8" height="15" fill="${C.g}">${blink(0)}</rect>`;
-  return svgDoc(W, H, 'Lucas Gabriel — Software Development — @lucaszz7', 'Thanks for visiting. Let us build something together.', b);
+  return svgDoc(W, H, 'Lucas Gabriel, Software Development, @lucaszz7', 'Thanks for stopping by. Reach me at lucas.gb318@gmail.com.', b);
 }
 
 const out = (f, s) => writeFileSync(new URL(`../assets/${f}`, import.meta.url), s);
@@ -297,7 +298,7 @@ out('footer.svg', footer());
 out('project-kit.svg', project({
   path: '~/projects/kit-validacao',
   title: ['MyTeam × ERP', 'Validation Kit'],
-  subtitle: 'Sysdev internship · final-year project (PAP)',
+  subtitle: 'Sysdev work placement · final-year project (PAP)',
   bullets: [
     'compares orders & sales across 4 data sources',
     'validates seller mapping: MSS ↔ Sage 50',
@@ -312,16 +313,16 @@ out('project-kit.svg', project({
 out('project-skillpath.svg', project({
   path: '~/projects/skillpath',
   title: ['SkillPath', 'Career Guidance Platform'],
-  subtitle: 'Solo full-stack web app · 2026 – present',
+  subtitle: 'Apps for Good project · built with Claude Code',
   bullets: [
-    'helps young people explore careers & plan ahead',
-    'vocational tests · challenges · portfolio · XP',
-    'PostgreSQL (Supabase): auth · RLS · SQL functions',
-    'E2E tests with Playwright · demo on Vercel',
+    'vocational test · career challenges · portfolio · XP',
+    'Next.js App Router · React · TypeScript',
+    'Supabase Postgres: auth · RLS · SQL functions',
+    'Playwright E2E · Vitest · demo on Vercel',
   ],
-  tags: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Playwright', 'Vitest', 'Docker'],
-  status: 'IN DEVELOPMENT · WEB APP',
+  tags: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Playwright', 'Vitest', 'Claude Code'],
+  status: 'IN DEVELOPMENT · APPS FOR GOOD',
   icon: ['     |>    ', '    /\\     ', '   /  \\/\\  ', '  /   /  \\ ', ' /___/____\\', '   XP ++   '],
-  desc: 'SkillPath, a career guidance web platform in development, built solo: vocational tests, practical challenges, portfolio and XP system. Next.js, React, TypeScript, Supabase PostgreSQL with RLS and SQL functions, Playwright E2E tests, demo on Vercel. Private repository.',
+  desc: 'SkillPath, a career guidance web platform and my Apps for Good project, in development with Claude Code as an AI pair programmer. Vocational test, career challenges, portfolio and XP progression. Next.js App Router, React and TypeScript on Supabase PostgreSQL with Row Level Security and SQL functions. Playwright end-to-end tests, Vitest, demo on Vercel. Private repository.',
 }));
 console.log('SVGs written');

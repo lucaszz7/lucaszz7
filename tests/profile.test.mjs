@@ -49,6 +49,8 @@ test('only the Validation Kit and SkillPath are showcased, both as private', () 
   assert.match(readme, /MyTeam × ERP Validation Kit/);
   assert.match(readme, /SkillPath/);
   assert.match(readme, /Both repositories are private/);
+  assert.match(readme, /SkillPath[\s\S]*Apps for Good/);
+  assert.match(readme, /Claude Code/);
   assert.doesNotMatch(readme, /LCE|Lead Search|github\.com\/lucaszz7\/(Kit-de-Validacao|Projeto-Apps)/i);
 });
 
@@ -58,4 +60,11 @@ test('identity, education and approved contacts are explicit', () => {
   assert.match(readme, /lucas\.gb318@gmail\.com/);
   assert.match(readme, /vulgoelice/);
   assert.doesNotMatch(readme, /linkedin\.com|tel:|\[SEU|Full Stack Expert|years of professional experience|933/i);
+});
+
+test('public copy avoids em and en dashes', () => {
+  assert.doesNotMatch(readme, /[–—]/);
+  for (const asset of ['hero', 'hero-mobile', 'glance', 'skills', 'footer', 'project-kit', 'project-skillpath']) {
+    assert.doesNotMatch(read(`assets/${asset}.svg`), /[–—]/, asset);
+  }
 });
