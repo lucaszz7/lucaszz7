@@ -144,10 +144,10 @@ function hero() {
   b += l1.svg + l2.svg + l3.svg;
   b += `<path d="M24 290H936" stroke="${C.border}"/>`;
   b += statusDot(44, 309) + `<text x="56" y="313" font-size="11.5" letter-spacing="1.4" fill="${C.g}">OPEN TO INTERNSHIPS &amp; JUNIOR ROLES</text>`;
-  b += `<text x="936" y="313" font-size="11.5" letter-spacing="1.4" fill="${C.muted}" text-anchor="end">AVEIRO, PORTUGAL · PT / EN / ES</text>`;
+  b += `<text x="936" y="313" font-size="11.5" letter-spacing="1.4" fill="${C.muted}" text-anchor="end">PORTUGAL</text>`;
   b += scanline(W, H);
   return svgDoc(W, H, 'Lucas Gabriel, Software Development',
-    'Terminal-style banner with Lucas Gabriel in ASCII art. Software Development. Computer Programming Student, 12th year. Welcome to my GitHub! Open to internships and junior roles. Aveiro, Portugal.', b);
+    'Terminal-style banner with Lucas Gabriel in ASCII art. Software Development. Computer Programming Student, 12th year. Welcome to my GitHub! Open to internships and junior roles. Portugal.', b);
 }
 
 // ---------- hero (mobile) ----------
@@ -166,7 +166,7 @@ function heroMobile() {
   b += l1.svg + l2.svg + l3.svg;
   b += `<path d="M16 358H464" stroke="${C.border}"/>`;
   b += statusDot(28, 378) + `<text x="40" y="382" font-size="10.5" letter-spacing="1.2" fill="${C.g}">OPEN TO INTERNSHIPS &amp; JUNIOR ROLES</text>`;
-  b += `<text x="24" y="404" font-size="10.5" letter-spacing="1.2" fill="${C.muted}">AVEIRO, PORTUGAL · @lucaszz7</text>`;
+  b += `<text x="24" y="404" font-size="10.5" letter-spacing="1.2" fill="${C.muted}">PORTUGAL · @lucaszz7</text>`;
   b += scanline(W, H);
   return svgDoc(W, H, 'Lucas Gabriel, Software Development',
     'Terminal-style banner with Lucas Gabriel in ASCII art. Software Development. Computer Programming Student, 12th year. Welcome to my GitHub! Open to internships and junior roles.', b);
@@ -253,12 +253,11 @@ function project({path, title, subtitle, bullets, tags, status, icon, desc}) {
 function skills() {
   const W = 960;
   const tree = [
-    ['languages', ['Python', 'SQL', 'TypeScript', 'JavaScript', 'C', 'C++', 'C#', 'HTML', 'CSS']],
-    ['frameworks', ['PySide6 (Qt)', 'Tkinter', 'Next.js', 'React', 'Tailwind CSS']],
-    ['databases', ['SQL Server', 'PostgreSQL (Supabase)', 'SQLite']],
-    ['tools', ['Git', 'GitHub', 'Docker', 'VS Code', 'PyInstaller', 'Playwright', 'Vitest', 'Vercel', 'Netlify']],
-    ['systems', ['Windows services', 'ODBC', 'Sage 50', 'MyTeam', 'BackOffice MSS']],
-    ['ai', ['Claude Code', 'AI-assisted dev', 'Prompt engineering', 'LLM APIs', 'JSON Schema', 'MCP']],
+    ['languages', ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C#', 'C++', 'C', 'HTML', 'CSS']],
+    ['frameworks', ['Next.js', 'React', 'Tailwind CSS', 'PySide6 (Qt)', 'Tkinter']],
+    ['databases', ['SQL Server', 'PostgreSQL', 'Supabase', 'SQLite']],
+    ['tools', ['Git', 'Docker', 'Playwright', 'Vitest', 'PyInstaller', 'Vercel', 'Netlify']],
+    ['ai', ['Claude Code', 'AI-assisted development', 'LLM APIs', 'MCP']],
   ];
   const H = 110 + tree.length * 24 + 40;
   let b = windowFrame(W, H, '~/skills', 'tree');
@@ -292,13 +291,12 @@ function footer() {
 const out = (f, s) => writeFileSync(new URL(`../assets/${f}`, import.meta.url), s);
 out('hero.svg', hero());
 out('hero-mobile.svg', heroMobile());
-out('glance.svg', glance());
 out('skills.svg', skills());
 out('footer.svg', footer());
 out('project-kit.svg', project({
   path: '~/projects/kit-validacao',
   title: ['MyTeam × ERP', 'Validation Kit'],
-  subtitle: 'Sysdev work placement · final-year project (PAP)',
+  subtitle: 'Built during my internship at Sysdev',
   bullets: [
     'compares orders & sales across 4 data sources',
     'validates seller mapping: MSS ↔ Sage 50',

@@ -1,6 +1,6 @@
 # Instalação do perfil — Lucas Gabriel
 
-Esta pasta contém o README e todos os SVGs do perfil. Versão 3 (novembro de 2026): tema terminal preto e verde, arte ASCII animada (SMIL) e projetos alinhados com o CV: Kit de Validação MyTeam vs ERP e SkillPath (projeto Apps for Good, desenvolvido com Claude Code), ambos em repositórios privados. Texto revisto com as skills copywriting, copy-editing e humanizer: sem travessões nem marcas típicas de IA (o teste `public copy avoids em and en dashes` garante isso).
+Esta pasta contém o README e todos os SVGs do perfil. Versão 4 (dezembro de 2026): perfil GitHub enxuto, sem dados de currículo (escola, cidade, prémios, idiomas). Localização apenas "Portugal". Projetos: Kit de Validação MyTeam vs ERP e SkillPath (Apps for Good, desenvolvido com Claude Code), ambos privados. Tema terminal preto e verde com ASCII animado (SMIL). O teste `it is a GitHub profile, not a CV` impede que esses dados voltem.
 
 ## Colocar no GitHub
 
@@ -10,7 +10,7 @@ Esta pasta contém o README e todos os SVGs do perfil. Versão 3 (novembro de 20
 4. Em **Actions → Refresh profile visuals**, verificar a primeira execução. Se necessário, usar **Run workflow**. O workflow permite escrita apenas no repositório do perfil e não precisa de um PAT pessoal.
 5. Confirmar no perfil o banner, contactos, ligações e animação. Os ficheiros de métricas já incluem um snapshot real inicial, portanto não existem imagens apontadas para uma branch ainda inexistente.
 
-O e-mail e o username Discord foram fornecidos para exibição pública. Não há telefone nem LinkedIn inventado. A localização (Aveiro, Portugal), a formação, a FCT na Sysdev e o Quadro de Excelência vêm do CV. Os dois projetos são privados: os cards ligam a um e-mail de pedido de detalhes, não a código.
+Contactos públicos: e-mail e username Discord. Sem telefone, LinkedIn inventado, Instagram, escola, cidade ou prémios. Os dois projetos são privados: os cards ligam a um e-mail de pedido de detalhes, não a código.
 
 ## Atualização automática
 
@@ -37,7 +37,7 @@ Os endpoints públicos tradicionais de GitHub Readme Stats, Activity Graph e Pro
 ## Editar sem quebrar a composição
 
 - `README.md`: todo o texto público, links e ordem das secções, em inglês.
-- `scripts/build-art.mjs`: gera `hero.svg`, `hero-mobile.svg`, `glance.svg`, `skills.svg`, `project-*.svg` e `footer.svg` (texto, ASCII, cores e animações). Editar o script e correr `node scripts/build-art.mjs`; não editar estes SVGs à mão.
+- `scripts/build-art.mjs`: gera `hero.svg`, `hero-mobile.svg`, `skills.svg`, `project-*.svg` e `footer.svg` (texto, ASCII, cores e animações). Editar o script e correr `node scripts/build-art.mjs`; não editar estes SVGs à mão.
 - `assets/project-*.svg`: cards dos dois projetos (Kit de Validação e SkillPath).
 - `assets/footer.svg`: assinatura visual.
 - `scripts/metrics.mjs`: cores, parsing, métricas e renderização dos cartões.
